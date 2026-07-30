@@ -1,0 +1,80 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#3a1f5c"/>
+      <stop offset="55%" stop-color="#241247"/>
+      <stop offset="100%" stop-color="#150a30"/>
+    </radialGradient>
+
+    <linearGradient id="outerPetal" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5fa2"/>
+      <stop offset="45%" stop-color="#ff8a5b"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+
+    <linearGradient id="innerPetal" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffe9a8"/>
+      <stop offset="60%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ffbf47"/>
+    </linearGradient>
+
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="60%" stop-color="#fff1c2"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0.4"/>
+    </radialGradient>
+
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="wideGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <circle cx="150" cy="150" r="150" fill="url(#bgGlow)"/>
+
+  <!-- soft ambient halo behind bloom -->
+  <circle cx="150" cy="150" r="118" fill="#ff8a5b" opacity="0.18" filter="url(#wideGlow)"/>
+
+  <!-- outer petals -->
+  <g filter="url(#softGlow)" opacity="0.96">
+    <path d="M 153.90,150.00 C 176.00,90.60 176.00,112.20 150.00,42.00 C 124.00,112.20 124.00,90.60 146.10,150.00 Z" fill="url(#outerPetal)"/>
+    <path d="M 152.76,152.76 C 210.39,126.38 195.11,141.66 226.37,73.63 C 158.34,104.89 173.62,89.61 147.24,147.24 Z" fill="url(#outerPetal)"/>
+    <path d="M 150.00,153.90 C 209.40,176.00 187.80,176.00 258.00,150.00 C 187.80,124.00 209.40,124.00 150.00,146.10 Z" fill="url(#outerPetal)"/>
+    <path d="M 147.24,152.76 C 173.62,210.39 158.34,195.11 226.37,226.37 C 195.11,158.34 210.39,173.62 152.76,147.24 Z" fill="url(#outerPetal)"/>
+    <path d="M 146.10,150.00 C 124.00,209.40 124.00,187.80 150.00,258.00 C 176.00,187.80 176.00,209.40 153.90,150.00 Z" fill="url(#outerPetal)"/>
+    <path d="M 147.24,147.24 C 89.61,173.62 104.89,158.34 73.63,226.37 C 141.66,195.11 126.38,210.39 152.76,152.76 Z" fill="url(#outerPetal)"/>
+    <path d="M 150.00,146.10 C 90.60,124.00 112.20,124.00 42.00,150.00 C 112.20,176.00 90.60,176.00 150.00,153.90 Z" fill="url(#outerPetal)"/>
+    <path d="M 152.76,147.24 C 126.38,89.61 141.66,104.89 73.63,73.63 C 104.89,141.66 89.61,126.38 147.24,152.76 Z" fill="url(#outerPetal)"/>
+  </g>
+
+  <!-- inner petals -->
+  <g opacity="0.98">
+    <path d="M 152.63,151.09 C 183.13,119.67 177.47,133.34 178.32,81.63 C 142.36,118.80 148.02,105.13 147.37,148.91 Z" fill="url(#innerPetal)"/>
+    <path d="M 151.09,152.63 C 194.87,151.98 181.20,157.64 218.37,121.68 C 166.66,122.53 180.33,116.87 148.91,147.37 Z" fill="url(#innerPetal)"/>
+    <path d="M 148.91,152.63 C 180.33,183.13 166.66,177.47 218.37,178.32 C 181.20,142.36 194.87,148.02 151.09,147.37 Z" fill="url(#innerPetal)"/>
+    <path d="M 147.37,151.09 C 148.02,194.87 142.36,181.20 178.32,218.37 C 177.47,166.66 183.13,180.33 152.63,148.91 Z" fill="url(#innerPetal)"/>
+    <path d="M 147.37,148.91 C 116.87,180.33 122.53,166.66 121.68,218.37 C 157.64,181.20 151.98,194.87 152.63,151.09 Z" fill="url(#innerPetal)"/>
+    <path d="M 148.91,147.37 C 105.13,148.02 118.80,142.36 81.63,178.32 C 133.34,177.47 119.67,183.13 151.09,152.63 Z" fill="url(#innerPetal)"/>
+    <path d="M 151.09,147.37 C 119.67,116.87 133.34,122.53 81.63,121.68 C 118.80,157.64 105.13,151.98 148.91,152.63 Z" fill="url(#innerPetal)"/>
+    <path d="M 152.63,148.91 C 151.98,105.13 157.64,118.80 121.68,81.63 C 122.53,133.34 116.87,119.67 147.37,151.09 Z" fill="url(#innerPetal)"/>
+  </g>
+
+  <!-- core -->
+  <circle cx="150" cy="150" r="34" fill="url(#coreGlow)"/>
+  <circle cx="150" cy="150" r="34" fill="none" stroke="#7a3ea8" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- code-bracket emblem, tying bloom back to the IDE -->
+  <g fill="none" stroke="#3a1f5c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 133 138 L 120 150 L 133 162"/>
+    <path d="M 167 138 L 180 150 L 167 162"/>
+  </g>
+  <path d="M 154 134 L 146 166" stroke="#3a1f5c" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

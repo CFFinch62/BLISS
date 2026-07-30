@@ -1,0 +1,101 @@
+<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradB" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b0e38"/>
+      <stop offset="55%" stop-color="#241247"/>
+      <stop offset="100%" stop-color="#150a30"/>
+    </linearGradient>
+
+    <radialGradient id="bloomGlowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff8a5b" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ff8a5b" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="outerPetalB" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5fa2"/>
+      <stop offset="45%" stop-color="#ff8a5b"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+
+    <linearGradient id="innerPetalB" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffe9a8"/>
+      <stop offset="60%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ffbf47"/>
+    </linearGradient>
+
+    <radialGradient id="coreGlowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="60%" stop-color="#fff1c2"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0.4"/>
+    </radialGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffe9a8"/>
+      <stop offset="45%" stop-color="#ffb26b"/>
+      <stop offset="100%" stop-color="#ff5fa2"/>
+    </linearGradient>
+
+    <filter id="softGlowB" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="300" fill="url(#bgGradB)"/>
+
+  <!-- faint rays -->
+  <g opacity="0.06" stroke="#ffd166" stroke-width="2">
+    <line x1="150" y1="150" x2="150" y2="-40"/>
+    <line x1="150" y1="150" x2="150" y2="340"/>
+    <line x1="150" y1="150" x2="-40" y2="150"/>
+    <line x1="150" y1="150" x2="340" y2="150"/>
+  </g>
+
+  <circle cx="150" cy="150" r="130" fill="url(#bloomGlowB)"/>
+
+  <!-- outer petals -->
+  <g filter="url(#softGlowB)" opacity="0.96">
+    <path d="M 152.85,150.00 C 169.00,107.10 169.00,122.70 150.00,72.00 C 131.00,122.70 131.00,107.10 147.15,150.00 Z" fill="url(#outerPetalB)"/>
+    <path d="M 152.02,152.02 C 193.77,133.10 182.74,144.13 205.15,94.85 C 155.87,117.26 166.90,106.23 147.98,147.98 Z" fill="url(#outerPetalB)"/>
+    <path d="M 150.00,152.85 C 192.90,169.00 177.30,169.00 228.00,150.00 C 177.30,131.00 192.90,131.00 150.00,147.15 Z" fill="url(#outerPetalB)"/>
+    <path d="M 147.98,152.02 C 166.90,193.77 155.87,182.74 205.15,205.15 C 182.74,155.87 193.77,166.90 152.02,147.98 Z" fill="url(#outerPetalB)"/>
+    <path d="M 147.15,150.00 C 131.00,192.90 131.00,177.30 150.00,228.00 C 169.00,177.30 169.00,192.90 152.85,150.00 Z" fill="url(#outerPetalB)"/>
+    <path d="M 147.98,147.98 C 106.23,166.90 117.26,155.87 94.85,205.15 C 144.13,182.74 133.10,193.77 152.02,152.02 Z" fill="url(#outerPetalB)"/>
+    <path d="M 150.00,147.15 C 107.10,131.00 122.70,131.00 72.00,150.00 C 122.70,169.00 107.10,169.00 150.00,152.85 Z" fill="url(#outerPetalB)"/>
+    <path d="M 152.02,147.98 C 133.10,106.23 144.13,117.26 94.85,94.85 C 117.26,144.13 106.23,133.10 147.98,152.02 Z" fill="url(#outerPetalB)"/>
+  </g>
+
+  <!-- inner petals -->
+  <g opacity="0.98">
+    <path d="M 151.94,150.80 C 174.09,128.43 170.03,138.22 170.28,101.03 C 144.16,127.50 148.22,117.71 148.06,149.20 Z" fill="url(#innerPetalB)"/>
+    <path d="M 150.80,151.94 C 182.29,151.78 172.50,155.84 198.97,129.72 C 161.78,129.97 171.57,125.91 149.20,148.06 Z" fill="url(#innerPetalB)"/>
+    <path d="M 149.20,151.94 C 171.57,174.09 161.78,170.03 198.97,170.28 C 172.50,144.16 182.29,148.22 150.80,148.06 Z" fill="url(#innerPetalB)"/>
+    <path d="M 148.06,150.80 C 148.22,182.29 144.16,172.50 170.28,198.97 C 170.03,161.78 174.09,171.57 151.94,149.20 Z" fill="url(#innerPetalB)"/>
+    <path d="M 148.06,149.20 C 125.91,171.57 129.97,161.78 129.72,198.97 C 155.84,172.50 151.78,182.29 151.94,150.80 Z" fill="url(#innerPetalB)"/>
+    <path d="M 149.20,148.06 C 117.71,148.22 127.50,144.16 101.03,170.28 C 138.22,170.03 128.43,174.09 150.80,151.94 Z" fill="url(#innerPetalB)"/>
+    <path d="M 150.80,148.06 C 128.43,125.91 138.22,129.97 101.03,129.72 C 127.50,155.84 117.71,151.78 149.20,151.94 Z" fill="url(#innerPetalB)"/>
+    <path d="M 151.94,149.20 C 151.78,117.71 155.84,127.50 129.72,101.03 C 129.97,138.22 125.91,128.43 148.06,150.80 Z" fill="url(#innerPetalB)"/>
+  </g>
+
+  <circle cx="150" cy="150" r="29" fill="url(#coreGlowB)"/>
+  <circle cx="150" cy="150" r="29" fill="none" stroke="#7a3ea8" stroke-width="1.3" opacity="0.5"/>
+
+  <g fill="none" stroke="#3a1f5c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 135 140 L 124 150 L 135 160"/>
+    <path d="M 165 140 L 176 150 L 165 160"/>
+  </g>
+  <path d="M 153 137 L 147 163" stroke="#3a1f5c" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+
+  <!-- divider -->
+  <line x1="330" y1="70" x2="330" y2="230" stroke="#ffd166" stroke-opacity="0.25" stroke-width="1.5"/>
+
+  <!-- wordmark -->
+  <text x="368" y="178" font-family="Georgia, 'Times New Roman', serif" font-size="96" font-weight="700" letter-spacing="6" fill="url(#titleGrad)">BLISS</text>
+  <text x="372" y="220" font-family="Verdana, Arial, sans-serif" font-size="22" letter-spacing="7" fill="#e8d9ff" opacity="0.85">EUPHORIA IDE</text>
+
+  <!-- fine tagline -->
+  <text x="372" y="95" font-family="Verdana, Arial, sans-serif" font-size="15" letter-spacing="4" fill="#ffb26b" opacity="0.8">SIMPLER THAN BASIC · MORE POWERFUL THAN C++</text>
+</svg>
