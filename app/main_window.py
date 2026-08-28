@@ -56,6 +56,7 @@ class MainWindow(QMainWindow):
         layout.setSpacing(0)
 
         self.splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.splitter.setChildrenCollapsible(False)
         layout.addWidget(self.splitter)
 
         self.file_browser = FileBrowserWidget(self, self.settings_manager)
@@ -194,7 +195,7 @@ class MainWindow(QMainWindow):
         self.toggle_docs_action = view_menu.addAction("Toggle Documentation")
         self.toggle_docs_action.setCheckable(True)
         self.toggle_docs_action.setChecked(False)
-        self.toggle_docs_action.toggled.connect(self.doc_panel.setVisible)
+        self.toggle_docs_action.toggled.connect(self._set_docs_visible)
 
         theme_menu = menubar.addMenu("&Theme")
         self.theme_actions = {}
@@ -281,8 +282,22 @@ class MainWindow(QMainWindow):
 
     def _open_doc(self, path: Path) -> None:
         self.doc_panel.open_doc(path)
-        self.doc_panel.setVisible(True)
         self.toggle_docs_action.setChecked(True)
+
+    def _set_docs_visible(self, visible: bool) -> None:
+        """Show/hide the doc panel, and give it a real width when shown.
+
+        A splitter pane that starts hidden (or whose size was last saved
+        before this pane existed) can come back at 0 width when merely
+        made visible again -- toggling visibility alone doesn't make
+        QSplitter reflow space to it. Force a sane width in that case.
+        """
+        self.doc_panel.setVisible(visible)
+        if visible:
+            sizes = self.splitter.sizes()
+            if len(sizes) >= 3 and sizes[2] < self.doc_panel.minimumWidth():
+                sizes[2] = max(320, self.doc_panel.minimumWidth())
+                self.splitter.setSizes(sizes)
 
     def _open_file(self, path: Path) -> None:
         for index in range(self.tabs.count()):
@@ -499,9 +514,12 @@ class MainWindow(QMainWindow):
         splitter_state = self._settings.value("window/splitter")
         if splitter_state is not None:
             self.splitter.restoreState(splitter_state)
+            # restoreState() resets childrenCollapsible to Qt's default (True).
+            self.splitter.setChildrenCollapsible(False)
         content_splitter_state = self._settings.value("window/content_splitter")
         if content_splitter_state is not None:
             self.content_splitter.restoreState(content_splitter_state)
+            self.content_splitter.setChildrenCollapsible(False)
 
     def _save_window_state(self) -> None:
         self._settings.setValue("window/geometry", self.saveGeometry())
