@@ -75,6 +75,8 @@ def get_args() -> list[str]:
         "--hidden-import", "PyQt6",
         "--add-data", f"bliss_icon.svg{sep}.",
         "--add-data", f"bliss_banner.svg{sep}.",
+        "--add-data", f"themes{sep}themes",
+        "--add-data", f"docs{sep}docs",
     ]
 
     if system == "Darwin":
