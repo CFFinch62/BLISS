@@ -5,15 +5,17 @@
 A lightweight PyQt6 IDE for Euphoria, built on the Base IDE skeleton.
 
 ## Features
-- Top menu bar (File, Edit, View, Theme)
+- Top menu bar (File, Edit, View, Theme, Help)
 - Toolbar, including an editable **Command:** field for the run invocation
-- Left file browser with navigation controls and bookmarks
+- Left file browser with bookmarks (shown by folder name, not full path; right-click to remove) and a right-click New File/New Folder/Rename/Delete menu on the tree
 - Tabbed editor area with line numbers, current-line highlight, and Euphoria syntax highlighting
-- Find/Replace dialog (Ctrl+F)
+- Full Edit menu: Undo, Redo, Cut, Copy, Paste, Find/Replace (Ctrl+F), Indent/Dedent Selection,
+  Comment Selection, and Preferences (Ctrl+,) for editor, console, and theme settings
 - Console/terminal panel running the configured command, with an input line
   wired to the running process's stdin
 - Status bar with cursor position
 - Generic open/save workflow with error dialogs on failure
+- Documentation pane (View → Toggle Documentation) for reference docs staged in `docs/`, and 16 built-in themes (Theme menu or Preferences → Theme)
 - Window size, splitter layout, theme, and the run command persisted across restarts
 
 ## Requirements
@@ -78,21 +80,20 @@ Command field pointed at one).
 loops and functions) to try via **Run** once the IDE is open.
 
 ## Documentation pane
-A tabbed reference-document reader sits at the far right of the window,
-always full height, independently resizable, toggled from **View → Toggle
-Documentation**. Stage plain text, Markdown, or HTML files in `docs/` —
-double-clicking one in the file browser opens it here instead of as an
-editor tab.
+A tabbed, "DOCUMENTATION"-labeled reader sits at the far right of the
+window, always full height, independently resizable, toggled from
+**View → Toggle Documentation**. It loads every plain text, Markdown, or
+HTML file already staged in `docs/` automatically the first time it's
+shown, so there's nothing to hunt for; double-clicking a specific one in
+the file browser opens (or focuses) just that tab instead of an editor
+tab. If `docs/` is empty, a dialog says so instead of opening a blank
+panel.
 
 ## Themes
 Themes are JSON files in `themes/`, picked from the Theme menu or Edit →
 Preferences → Theme. Drop your own `<name>.json` into
 `~/.config/bliss_ide/themes/` to add a custom one — any color field you
 don't specify falls back to the Dark theme's value.
-
-## Other extension points
-- Expand the file browser with project management features such as new folders, rename, and delete.
-- Add a preferences dialog for editor font size, tab width, etc.
 
 ## License
 MIT — see [LICENSE](LICENSE).
