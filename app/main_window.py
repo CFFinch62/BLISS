@@ -285,13 +285,27 @@ class MainWindow(QMainWindow):
         self.toggle_docs_action.setChecked(True)
 
     def _set_docs_visible(self, visible: bool) -> None:
-        """Show/hide the doc panel, and give it a real width when shown.
-
-        A splitter pane that starts hidden (or whose size was last saved
-        before this pane existed) can come back at 0 width when merely
-        made visible again -- toggling visibility alone doesn't make
-        QSplitter reflow space to it. Force a sane width in that case.
+        """Show/hide the doc panel, loading every doc in docs_dir first so
+        it's never shown empty, and giving it a real width -- a splitter
+        pane that starts hidden (or whose size was last saved before this
+        pane existed) can come back at 0 width when merely made visible
+        again; toggling visibility alone doesn't make QSplitter reflow
+        space to it. If docs_dir has nothing to show, tell the user
+        instead of opening an empty pane.
         """
+        if visible:
+            self.doc_panel.load_all()
+            if self.doc_panel.tabs.count() == 0:
+                self.toggle_docs_action.setChecked(False)
+                QMessageBox.information(
+                    self,
+                    "No Documentation",
+                    f"No documents found in:\n{self.doc_panel.docs_dir}\n\n"
+                    "Add plain text (.txt), Markdown (.md), or HTML (.html) "
+                    "files to that folder if you'd like to view them here.",
+                )
+                return
+
         self.doc_panel.setVisible(visible)
         if visible:
             sizes = self.splitter.sizes()
